@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjeta de Cumpleaños</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url("GhNj.gif") no-repeat center center fixed;
+      background-size: cover;
+      font-family: "Georgia", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: rgba(255, 215, 0, 0.25); /* dorado transparente */
+      border: 4px solid gold;
+      border-radius: 20px;
+      box-shadow: 0 0 25px gold, 0 0 50px #ffd700;
+      padding: 30px;
+      max-width: 1000px;
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      backdrop-filter: blur(6px);
+      animation: brilloBanner 3s infinite alternate;
+    }
+
+    @keyframes brilloBanner {
+      from { box-shadow: 0 0 25px gold, 0 0 50px #ffd700; }
+      to { box-shadow: 0 0 40px #ffec8b, 0 0 80px gold; }
+    }
+
+    /* Sección izquierda (fotos) */
+    .left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .images {
+      display: flex;
+      gap: 20px;
+    }
+
+    .images img {
+      width: 200px;
+      height: auto;
+      border-radius: 15px;
+      border: 4px solid gold;
+      box-shadow: 0 0 15px gold, 0 0 30px #ffd700;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: brilloFotos 2.5s infinite alternate;
+    }
+
+    .images img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px gold, 0 0 50px #ffec8b;
+    }
+
+    @keyframes brilloFotos {
+      from { box-shadow: 0 0 15px gold, 0 0 30px #ffd700; }
+      to { box-shadow: 0 0 25px #ffec8b, 0 0 50px gold; }
+    }
+
+    /* Sección derecha (mensaje fijo) */
+    .right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .right h1 {
+      text-shadow: 2px 2px 5px black;
+      margin-bottom: 15px;
+      font-size: 2em;
+    }
+
+    .right p {
+      font-size: 1.2em;
+      line-height: 1.6em;
+      text-shadow: 1px 1px 3px black;
+    }
+
+    /* Firma */
+    .firma {
+      margin-top: 25px;
+      font-size: 1.3em;
+      font-style: italic;
+      color: #ffeb99;
+      text-shadow: 0 0 5px gold, 0 0 10px #ffd700;
+    }
+
+    /* Botón de música */
+    #btnMusica {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 15px gold, 0 0 30px #ffec8b;
+      font-size: 24px;
+      color: black;
+      animation: brilloBoton 2s infinite alternate;
+    }
+
+    @keyframes brilloBoton {
+      from { box-shadow: 0 0 10px gold, 0 0 20px #ffd700; }
+      to { box-shadow: 0 0 20px #ffec8b, 0 0 40px gold; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Música -->
+  <audio id="musica" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio en HTML5.
+  </audio>
+
+  <div class="card">
+    <!-- Lado izquierdo: Fotos -->
+    <div class="left">
+      <div class="images">
+        <img src="foto1.jpg" alt="Foto 1">
+        <img src="foto2.jpg" alt="Foto 2">
+      </div>
+    </div>
+
+    <!-- Lado derecho: Mensaje fijo -->
+    <div class="right">
+      <h1> ¡Feliz Cumpleaños JULIANCHO! </h1>
+      <p>
+        Que dios me lo siga bendiciendo grandemente por ser un buen hermano y un buen hijo,que este dia
+        haya sido muy bueno y especial para ti y que la hayas pasado muy biene en este dia.  
+        Te deseo lo mejor siempre FElIZ CUMPLEAÑOS Y QUE DIOS LO BENDIGA GRANDEMENTE EN TODO 💖✨
+      </p>
+      <div class="firma">Att: Juan Manuel y Miguel Adolfo✍️</div>
+    </div>
+  </div>
+
+  <!-- Botón de control de música -->
+  <div id="btnMusica">🔊</div>
+
+  <script>
+    const musica = document.getElementById("musica");
+    const btnMusica = document.getElementById("btnMusica");
+    let reproduciendo = true;
+
+    // Reproducir o pausar con clic en cualquier parte del body
+    document.body.addEventListener("click", () => {
+      if (event.target.id !== "btnMusica") { // evitar doble clic en botón
+        toggleMusica();
+      }
+    });
+
+    // Reproducir o pausar con botón flotante
+    btnMusica.addEventListener("click", (e) => {
+      e.stopPropagation(); // evita que también dispare el body
+      toggleMusica();
+    });
+
+    function toggleMusica() {
+      if (reproduciendo) {
+        musica.pause();
+        btnMusica.textContent = "🔇";
+      } else {
+        musica.play();
+        btnMusica.textContent = "🔊";
+      }
+      reproduciendo = !reproduciendo;
+    }
+  </script>
+</body>
+</html>
